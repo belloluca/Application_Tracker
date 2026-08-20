@@ -1,104 +1,91 @@
-Job Application Tracker
+# Job Application Tracker
 
-Applicazione web realizzata con Angular per organizzare e monitorare le proprie candidature lavorative. Permette di registrare le aziende contattate, seguire l'avanzamento delle selezioni e consultare un riepilogo aggiornato delle candidature.
+Applicazione web sviluppata con **Angular** per organizzare e monitorare le proprie candidature lavorative.
 
-Funzionalità
+L’applicazione permette di registrare le aziende contattate, controllare lo stato dei processi di selezione e visualizzare un riepilogo aggiornato delle candidature.
 
-visualizzazione dell'elenco delle candidature;
+## Funzionalità
 
-creazione, modifica ed eliminazione di una candidatura;
-
-pagina di dettaglio per ogni candidatura;
-
-ricerca per azienda o posizione;
-
-filtro in base allo stato della candidatura;
-
-statistiche aggiornate automaticamente;
-
-gestione degli stati di caricamento, lista vuota ed errore;
-
-validazione dei campi tramite Reactive Forms;
-
-persistenza dei dati attraverso una REST API simulata.
+* Visualizzazione di tutte le candidature
+* Inserimento di una nuova candidatura
+* Modifica di una candidatura esistente
+* Eliminazione delle candidature
+* Pagina di dettaglio
+* Ricerca per azienda o posizione
+* Filtro in base allo stato
+* Statistiche aggiornate automaticamente
+* Validazione dei form
+* Gestione del caricamento e degli errori HTTP
+* Persistenza dei dati tramite REST API simulata
 
 Gli stati disponibili sono:
 
-sent: candidatura inviata;
+* `sent`: candidatura inviata
+* `interview`: colloquio
+* `offer`: offerta ricevuta
+* `rejected`: candidatura rifiutata
 
-interview: colloquio;
+## Tecnologie utilizzate
 
-offer: offerta ricevuta;
+* Angular 22
+* TypeScript
+* Angular Router
+* Angular Reactive Forms
+* Angular HttpClient
+* Angular Signals
+* RxJS
+* SCSS
+* JSON Server
+* Vitest
+* Angular HTTP Testing
+* Prettier
 
-rejected: candidatura rifiutata.
+## Struttura del progetto
 
-Tecnologie utilizzate
-
-Angular 22
-
-TypeScript 6
-
-Angular Router
-
-Angular Reactive Forms
-
-Angular HttpClient
-
-Angular Signals e computed
-
-RxJS
-
-SCSS
-
-JSON Server
-
-Vitest e Angular HTTP Testing
-
-Prettier
-
-Struttura del progetto
-
+```text
 src/app/
-├── data/                         # Dati mock
+├── data/
+│   └── mock-application.ts
 ├── features/applications/
-│   ├── application-card/        # Card della candidatura
-│   ├── application-detail/      # Pagina di dettaglio
-│   ├── application-form/        # Form di creazione e modifica
-│   └── application-list/        # Elenco, ricerca, filtri e statistiche
-├── models/                       # Interfacce e tipi TypeScript
-├── services/                     # Stato applicativo e richieste HTTP
-├── shared/directives/            # Direttive condivise
+│   ├── application-card/
+│   ├── application-detail/
+│   ├── application-form/
+│   └── application-list/
+├── models/
+│   └── job-application.ts
+├── services/
+│   └── job-applications.ts
+├── shared/directives/
+│   └── status-highlight.ts
 ├── app.config.ts
 └── app.routes.ts
+```
 
-Rotte
+### Componenti principali
 
-Rotta
+* `ApplicationList`: mostra l’elenco, i filtri, la ricerca e le statistiche
+* `ApplicationCard`: rappresenta una singola candidatura
+* `ApplicationDetail`: mostra tutte le informazioni della candidatura
+* `ApplicationForm`: gestisce la creazione e la modifica
+* `JobApplications`: gestisce stato e comunicazione con l’API
+* `StatusHighlight`: applica una classe CSS in base allo stato
 
-Descrizione
+## Rotte
 
-/applications
+| Rotta                    | Descrizione                          |
+| ------------------------ | ------------------------------------ |
+| `/applications`          | Elenco delle candidature             |
+| `/applications/new`      | Inserimento di una nuova candidatura |
+| `/applications/:id`      | Dettaglio di una candidatura         |
+| `/applications/:id/edit` | Modifica di una candidatura          |
 
-Elenco delle candidature
+Le rotte non riconosciute vengono reindirizzate automaticamente alla pagina principale.
 
-/applications/new
-
-Inserimento di una nuova candidatura
-
-/applications/:id
-
-Dettaglio di una candidatura
-
-/applications/:id/edit
-
-Modifica di una candidatura
-
-Le rotte non riconosciute vengono reindirizzate all'elenco principale.
-
-Modello dei dati
+## Modello dei dati
 
 Ogni candidatura segue questa struttura:
 
+```typescript
 interface JobApplication {
   id: number;
   company: string;
@@ -107,121 +94,170 @@ interface JobApplication {
   applicationDate: string;
   notes?: string;
 }
+```
 
-API
+## API
 
-Durante lo sviluppo, l'applicazione comunica con JSON Server all'indirizzo:
+Durante lo sviluppo, l’applicazione utilizza JSON Server per simulare una REST API.
 
+L’endpoint principale è:
+
+```text
 http://localhost:3000/applications
+```
 
-Metodo
+| Metodo   | Endpoint            | Operazione                    |
+| -------- | ------------------- | ----------------------------- |
+| `GET`    | `/applications`     | Recupera tutte le candidature |
+| `GET`    | `/applications/:id` | Recupera una candidatura      |
+| `POST`   | `/applications`     | Crea una candidatura          |
+| `PUT`    | `/applications/:id` | Aggiorna una candidatura      |
+| `DELETE` | `/applications/:id` | Elimina una candidatura       |
 
-Endpoint
+I dati utilizzati dall’API locale sono contenuti nel file `db.json`.
 
-Operazione
+## Installazione
 
-GET
+### Requisiti
 
-/applications
+Prima di iniziare è necessario avere installati:
 
-Recupera tutte le candidature
+* Node.js
+* npm
+* Git
 
-GET
+### 1. Clona il repository
 
-/applications/:id
-
-Recupera una candidatura
-
-POST
-
-/applications
-
-Crea una candidatura
-
-PUT
-
-/applications/:id
-
-Aggiorna una candidatura
-
-DELETE
-
-/applications/:id
-
-Elimina una candidatura
-
-Il file db.json, presente nella cartella principale, contiene i dati utilizzati dall'API locale.
-
-Installazione e avvio
-
-Requisiti
-
-Node.js
-
-npm
-
-1. Clona il repository
-
+```bash
 git clone https://github.com/belloluca/Application_Tracker.git
+```
+
+Entra nella cartella del progetto:
+
+```bash
 cd Application_Tracker
+```
 
-2. Installa le dipendenze
+### 2. Installa le dipendenze
 
+```bash
 npm install
+```
 
-3. Avvia l'API locale
+## Avvio del progetto
 
-In un primo terminale esegui:
+Per utilizzare l’applicazione è necessario avviare sia JSON Server sia Angular.
 
+### 1. Avvia l’API locale
+
+Apri un terminale nella cartella del progetto ed esegui:
+
+```bash
 npx json-server db.json --port 3000
+```
 
-4. Avvia Angular
+L’API sarà disponibile all’indirizzo:
 
-In un secondo terminale esegui:
+```text
+http://localhost:3000/applications
+```
 
+### 2. Avvia Angular
+
+Apri un secondo terminale nella stessa cartella ed esegui:
+
+```bash
 npm start
+```
 
-Apri quindi http://localhost:4200 nel browser.
+Apri quindi il browser all’indirizzo:
 
-L'applicazione richiede che JSON Server sia attivo sulla porta 3000.
+```text
+http://localhost:4200
+```
 
-Comandi disponibili
+> L’applicazione richiede che JSON Server sia attivo sulla porta `3000`.
 
-npm start       # Avvia il server di sviluppo
-npm run build   # Crea la build di produzione
-npm run watch   # Esegue la build in modalità watch
-npm test        # Avvia i test
+## Comandi disponibili
 
-Test
+```bash
+npm start
+```
 
-Il progetto include test unitari per componenti e servizi. I test del servizio utilizzano HttpTestingController per verificare le richieste HTTP senza contattare il server reale.
+Avvia il server di sviluppo Angular.
 
-Per eseguirli:
+```bash
+npm run build
+```
 
+Genera la build di produzione nella cartella `dist/`.
+
+```bash
+npm run watch
+```
+
+Esegue la build in modalità watch.
+
+```bash
 npm test
+```
 
-Concetti Angular applicati
+Avvia i test del progetto.
 
-componenti standalone;
+## Test
 
-dependency injection tramite inject();
+Il progetto contiene test unitari per componenti e servizi.
 
-stato reattivo con Signals;
+I test del servizio utilizzano `HttpTestingController` per verificare le richieste HTTP senza comunicare con il server reale.
 
-valori derivati con computed();
+Per eseguire i test:
 
-comunicazione tra componenti mediante input() e output();
+```bash
+npm test
+```
 
-navigazione con rotte statiche e parametriche;
+## Concetti Angular applicati
 
-form reattivi con validatori;
+Il progetto utilizza diversi concetti fondamentali di Angular:
 
-richieste asincrone con HttpClient e RxJS;
+* componenti standalone
+* dependency injection con `inject()`
+* gestione dello stato tramite Signals
+* valori derivati tramite `computed()`
+* comunicazione tra componenti con `input()` e `output()`
+* Angular Router
+* rotte dinamiche con parametri
+* Reactive Forms
+* validatori sincroni
+* richieste HTTP con `HttpClient`
+* Observable e operatori RxJS
+* direttive personalizzate
+* template control flow con `@if` e `@for`
+* gestione degli stati di caricamento ed errore
 
-direttiva personalizzata per evidenziare lo stato;
+## Obiettivo del progetto
 
-template control flow con @if e @for.
+Il progetto è stato realizzato per consolidare le competenze richieste a un **Junior Frontend Developer**, simulando una piccola applicazione aziendale completa di:
 
-Obiettivo del progetto
+* architettura organizzata per funzionalità
+* gestione dello stato
+* operazioni CRUD
+* navigazione tra pagine
+* form e validazione
+* comunicazione con REST API
+* gestione degli errori
+* test unitari
 
-Il progetto è stato sviluppato come esercitazione pratica per consolidare le competenze necessarie a un ruolo da Junior Frontend Developer, simulando una piccola applicazione aziendale con gestione dello stato, navigazione, form, validazione, API REST e test.
+## Possibili sviluppi futuri
+
+* autenticazione degli utenti
+* conferma prima dell’eliminazione
+* ordinamento delle candidature
+* paginazione
+* filtri per intervallo di date
+* salvataggio dei filtri nell’URL
+* dashboard con grafici
+* backend e database reali
+* pubblicazione online dell’applicazione
+
+GitHub: [@belloluca](https://github.com/belloluca)
