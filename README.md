@@ -1,59 +1,227 @@
-# JobApplicationTracker
+Job Application Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+Applicazione web realizzata con Angular per organizzare e monitorare le proprie candidature lavorative. Permette di registrare le aziende contattate, seguire l'avanzamento delle selezioni e consultare un riepilogo aggiornato delle candidature.
 
-## Development server
+Funzionalità
 
-To start a local development server, run:
+visualizzazione dell'elenco delle candidature;
 
-```bash
-ng serve
-```
+creazione, modifica ed eliminazione di una candidatura;
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+pagina di dettaglio per ogni candidatura;
 
-## Code scaffolding
+ricerca per azienda o posizione;
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+filtro in base allo stato della candidatura;
 
-```bash
-ng generate component component-name
-```
+statistiche aggiornate automaticamente;
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+gestione degli stati di caricamento, lista vuota ed errore;
 
-```bash
-ng generate --help
-```
+validazione dei campi tramite Reactive Forms;
 
-## Building
+persistenza dei dati attraverso una REST API simulata.
 
-To build the project run:
+Gli stati disponibili sono:
 
-```bash
-ng build
-```
+sent: candidatura inviata;
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+interview: colloquio;
 
-## Running unit tests
+offer: offerta ricevuta;
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+rejected: candidatura rifiutata.
 
-```bash
-ng test
-```
+Tecnologie utilizzate
 
-## Running end-to-end tests
+Angular 22
 
-For end-to-end (e2e) testing, run:
+TypeScript 6
 
-```bash
-ng e2e
-```
+Angular Router
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Angular Reactive Forms
 
-## Additional Resources
+Angular HttpClient
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Angular Signals e computed
+
+RxJS
+
+SCSS
+
+JSON Server
+
+Vitest e Angular HTTP Testing
+
+Prettier
+
+Struttura del progetto
+
+src/app/
+├── data/                         # Dati mock
+├── features/applications/
+│   ├── application-card/        # Card della candidatura
+│   ├── application-detail/      # Pagina di dettaglio
+│   ├── application-form/        # Form di creazione e modifica
+│   └── application-list/        # Elenco, ricerca, filtri e statistiche
+├── models/                       # Interfacce e tipi TypeScript
+├── services/                     # Stato applicativo e richieste HTTP
+├── shared/directives/            # Direttive condivise
+├── app.config.ts
+└── app.routes.ts
+
+Rotte
+
+Rotta
+
+Descrizione
+
+/applications
+
+Elenco delle candidature
+
+/applications/new
+
+Inserimento di una nuova candidatura
+
+/applications/:id
+
+Dettaglio di una candidatura
+
+/applications/:id/edit
+
+Modifica di una candidatura
+
+Le rotte non riconosciute vengono reindirizzate all'elenco principale.
+
+Modello dei dati
+
+Ogni candidatura segue questa struttura:
+
+interface JobApplication {
+  id: number;
+  company: string;
+  position: string;
+  status: 'sent' | 'interview' | 'offer' | 'rejected';
+  applicationDate: string;
+  notes?: string;
+}
+
+API
+
+Durante lo sviluppo, l'applicazione comunica con JSON Server all'indirizzo:
+
+http://localhost:3000/applications
+
+Metodo
+
+Endpoint
+
+Operazione
+
+GET
+
+/applications
+
+Recupera tutte le candidature
+
+GET
+
+/applications/:id
+
+Recupera una candidatura
+
+POST
+
+/applications
+
+Crea una candidatura
+
+PUT
+
+/applications/:id
+
+Aggiorna una candidatura
+
+DELETE
+
+/applications/:id
+
+Elimina una candidatura
+
+Il file db.json, presente nella cartella principale, contiene i dati utilizzati dall'API locale.
+
+Installazione e avvio
+
+Requisiti
+
+Node.js
+
+npm
+
+1. Clona il repository
+
+git clone https://github.com/belloluca/Application_Tracker.git
+cd Application_Tracker
+
+2. Installa le dipendenze
+
+npm install
+
+3. Avvia l'API locale
+
+In un primo terminale esegui:
+
+npx json-server db.json --port 3000
+
+4. Avvia Angular
+
+In un secondo terminale esegui:
+
+npm start
+
+Apri quindi http://localhost:4200 nel browser.
+
+L'applicazione richiede che JSON Server sia attivo sulla porta 3000.
+
+Comandi disponibili
+
+npm start       # Avvia il server di sviluppo
+npm run build   # Crea la build di produzione
+npm run watch   # Esegue la build in modalità watch
+npm test        # Avvia i test
+
+Test
+
+Il progetto include test unitari per componenti e servizi. I test del servizio utilizzano HttpTestingController per verificare le richieste HTTP senza contattare il server reale.
+
+Per eseguirli:
+
+npm test
+
+Concetti Angular applicati
+
+componenti standalone;
+
+dependency injection tramite inject();
+
+stato reattivo con Signals;
+
+valori derivati con computed();
+
+comunicazione tra componenti mediante input() e output();
+
+navigazione con rotte statiche e parametriche;
+
+form reattivi con validatori;
+
+richieste asincrone con HttpClient e RxJS;
+
+direttiva personalizzata per evidenziare lo stato;
+
+template control flow con @if e @for.
+
+Obiettivo del progetto
+
+Il progetto è stato sviluppato come esercitazione pratica per consolidare le competenze necessarie a un ruolo da Junior Frontend Developer, simulando una piccola applicazione aziendale con gestione dello stato, navigazione, form, validazione, API REST e test.
