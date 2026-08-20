@@ -1,0 +1,20 @@
+{
+  "applications": [
+    {
+      "company": "Bimbo",
+      "position": "junior dev",
+      "status": "interview",
+      "applicationDate": "2026-08-17",
+      "notes": "Casa",
+      "id": 3
+    },
+    {
+      "id": 4,
+      "company": "fdsfsfs",
+      "position": "fdsfsdf",
+      "status": "sent",
+      "applicationDate": "2026-07-26",
+      "notes": ""
+    }
+  ]
+}

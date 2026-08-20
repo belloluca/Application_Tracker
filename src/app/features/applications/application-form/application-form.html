@@ -1,0 +1,96 @@
+<section>
+  <h1>
+    {{ isEditMode ? 'Modifica candidatura' : 'Nuova candidatura' }}
+  </h1>
+
+  <form [formGroup]="applicationForm" (ngSubmit)="onSubmit()" novalidate>
+    <div>
+      <label for="company">Azienda</label>
+      <input id="company" type="text" formControlName="company" />
+    </div>
+
+    @if (
+      applicationForm.controls.company.touched &&
+      applicationForm.controls.company.hasError('required')
+    ) {
+      <p class="error">Il nome dell'azienda è obbligatorio</p>
+    }
+
+    @if (
+      applicationForm.controls.company.touched &&
+      applicationForm.controls.company.hasError('minlength')
+    ) {
+      <p class="error">Inserisci almeno 2 caratteri</p>
+    }
+
+    @if (
+      applicationForm.controls.company.touched &&
+      applicationForm.controls.company.hasError('maxlenght')
+    ) {
+      <p class="error">Non superare i 100 caratteri</p>
+    }
+
+    <div>
+      <label for="position">Posizione</label>
+      <input id="position" type="text" formControlName="position" />
+    </div>
+
+    @if (
+      applicationForm.controls.position.touched &&
+      applicationForm.controls.position.hasError('required')
+    ) {
+      <p class="error">La posizione è obbligatoria</p>
+    }
+
+    @if (
+      applicationForm.controls.position.touched &&
+      applicationForm.controls.position.hasError('minlength')
+    ) {
+      <p class="error">Inserisci almeno 2 caratteri</p>
+    }
+
+    @if (
+      applicationForm.controls.position.touched &&
+      applicationForm.controls.position.hasError('maxlegth')
+    ) {
+      <p class="error">Non superare i 100 caratteri</p>
+    }
+
+    <div>
+      <label for="status">Stato</label>
+      <select id="status" formControlName="status">
+        <option value="sent">Inviata</option>
+        <option value="interview">Colloquio</option>
+        <option value="offer">Offerta</option>
+        <option value="rejected">Rifiutata</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="applicationDate">Data della candidatura</label>
+      <input id="ApplicationDate" type="date" formControlName="applicationDate" />
+    </div>
+
+    @if (
+      applicationForm.controls.applicationDate.touched &&
+      applicationForm.controls.applicationDate.hasError('required')
+    ) {
+      <p class="error">La data è obbligatoria</p>
+    }
+
+    <div>
+      <label for="notes">Note</label>
+      <textarea id="note" formControlName="notes" rows="4"></textarea>
+    </div>
+
+    @if (
+      applicationForm.controls.notes.touched && applicationForm.controls.notes.hasError('maxlength')
+    ) {
+      <p class="error">Le note non possono superare 500 caratteri.</p>
+    }
+
+    <button type="submit">
+      {{ isEditMode ? 'Salva modifiche' : 'Salva candidatura' }}
+    </button>
+  </form>
+</section>

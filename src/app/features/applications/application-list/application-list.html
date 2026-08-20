@@ -1,0 +1,103 @@
+<section>
+  <h1>Le mie candidature</h1>
+
+  <section aria-labelledby="statistics-title">
+    <h2 id="statistics-title">Riepilogo</h2>
+
+    <dl>
+      <div>
+        <dt>Totale</dt>
+        <dd>{{ statistics().total }}</dd>
+      </div>
+
+      <div>
+        <dt>Inviate</dt>
+        <dd>{{ statistics().sent }}</dd>
+      </div>
+
+      <div>
+        <dt>Colloqui</dt>
+        <dd>{{ statistics().interview }}</dd>
+      </div>
+
+      <div>
+        <dt>Offerte</dt>
+        <dd>{{ statistics().offer }}</dd>
+      </div>
+
+      <div>
+        <dt>Rifiutate</dt>
+        <dd>{{ statistics().rejected }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <a routerLink="/applications/new">Nuova Candidatura</a>
+
+  <label for="application-search">Cerca candidature</label>
+
+  <input
+    #searchInput
+    id="application-search"
+    type="text"
+    placeholder="Azienda o posizione"
+    (input)="setSearchTerm(searchInput.value)"
+  />
+
+  <nav aria-label="Filtri delle candidature">
+    <button
+      type="button"
+      [class.active]="selectedStatus() === 'all'"
+      (click)="setStatusFilter('all')"
+    >
+      Tutte
+    </button>
+
+    <button
+      type="button"
+      [class.active]="selectedStatus() === 'sent'"
+      (click)="setStatusFilter('sent')"
+    >
+      Inviate
+    </button>
+
+    <button
+      type="button"
+      [class.active]="selectedStatus() === 'interview'"
+      (click)="setStatusFilter('interview')"
+    >
+      Colloqui
+    </button>
+
+    <button
+      type="button"
+      [class.active]="selectedStatus() === 'offer'"
+      (click)="setStatusFilter('offer')"
+    >
+      Offerte
+    </button>
+
+    <button
+      type="button"
+      [class.active]="selectedStatus() === 'rejected'"
+      (click)="setStatusFilter('rejected')"
+    >
+      Rifiutate
+    </button>
+  </nav>
+
+  @if (loading()) {
+    <p>Caricamento delle candidature...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    @for (application of applications(); track application.id) {
+      <app-application-card
+        [application]="application"
+        (deleteRequested)="removeApplication($event)"
+      />
+    } @empty {
+      <p>Non sono presenti candidature.</p>
+    }
+  }
+</section>

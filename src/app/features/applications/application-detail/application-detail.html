@@ -1,0 +1,16 @@
+<section>
+  @if (loading()) {
+    <p>Caricamento della candidatura...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (application(); as currentApplication) {
+    <h1>{{ currentApplication.company }}</h1>
+
+    <p>Posizione: {{ currentApplication.position }}</p>
+    <p>Stato: {{ currentApplication.status }}</p>
+    <p>Data: {{ currentApplication.applicationDate }}</p>
+    <p>Note: {{ currentApplication.notes || 'Nessuna nota' }}</p>
+
+    <a [routerLink]="['/applications', currentApplication.id, 'edit']"> Modifica candidatura </a>
+  }
+</section>
